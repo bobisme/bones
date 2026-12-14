@@ -10,3 +10,5 @@
 1797233507631028	bones-dev	itc:AQ		item.move	bn-8uh6	{"state":"doing"}	blake3:LhrhD0-7sum2grOR0GcDS8_TA8jSDyFcrY1mD0whWTo
 1797233507647171	bones-dev	itc:AQ		item.assign	bn-8uh6	{"action":"assign","agent":"bones-dev"}	blake3:MEREU_zQzqfxsmOChcUVgdo2AXL9xHX23B4zH8XeVNw
 1797233791949502	bones-dev	itc:AQ		item.comment	bn-8uh6	{"body":"Fixed at f46ebc72: projection lock now appends missing .bones/.gitignore entries (helper moved to bones_core::gitignore). Releasing as v0.26.2."}	blake3:b2066x02hsKm62bUfrsEaiQbGxqVAW_C7X5jIcRa98Q
+1797234799356022	bones-dev	itc:AQ		item.comment	bn-8uh6	{"body":"Released v0.26.2 (crates.io, GitHub release, local install). Verified with bn admin rebuild in flint, investigation, teapot, ward-next: lock files no longer untracked, .gitignore gained the entries."}	blake3:crgtXxD7TSEAOKcMwTV9c1IgvRs9E6_zXkyj2ngbMF4
+1797234799398997	bones-dev	itc:AQ		item.move	bn-8uh6	{"state":"done"}	blake3:agiFC23-zv3K6L_4yycm-n_4LKw7LBWBkqx7Js10CDo
