@@ -332,7 +332,11 @@ fn compute_unblock_value(
             1.0 / (unsatisfied_blockers as f64 + 1.0)
         };
 
-        total += blocked_value * p_unblock;
+        // Plain multiply-add keeps scores bit-identical to earlier releases.
+        #[allow(clippy::suboptimal_flops)]
+        {
+            total += blocked_value * p_unblock;
+        }
     }
 
     total

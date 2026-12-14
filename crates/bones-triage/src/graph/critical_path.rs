@@ -213,8 +213,7 @@ pub fn compute_critical_path(ng: &NormalizedGraph) -> CriticalPathResult {
         .flat_map(|&idx| {
             condensed
                 .node_weight(idx)
-                .map(|n| n.members.clone())
-                .unwrap_or_default()
+                .map_or_default(|n| n.members.clone())
         })
         .collect();
 

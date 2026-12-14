@@ -870,7 +870,7 @@ pub enum LockError {
     },
 
     /// The lock is already held by another process.
-    #[error("Error: Lock already held at {path}{}\nCause: Another process is using the repository\nFix: Wait for the other process to finish. If no process is running, remove the lock file.", holder.as_ref().map(|h| format!(" by {h}")).unwrap_or_default())]
+    #[error("Error: Lock already held at {path}{}\nCause: Another process is using the repository\nFix: Wait for the other process to finish. If no process is running, remove the lock file.", holder.as_ref().map_or_default(|h| format!(" by {h}")))]
     AlreadyLocked {
         /// The lock file path.
         path: PathBuf,

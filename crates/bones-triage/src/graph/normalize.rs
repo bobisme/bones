@@ -63,7 +63,7 @@ impl SccNode {
     /// lexicographically smallest member (deterministic).
     #[must_use]
     pub fn representative(&self) -> &str {
-        self.members.first().map(String::as_str).unwrap_or_default()
+        self.members.first().map_or_default(String::as_str)
     }
 }
 

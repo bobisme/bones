@@ -428,7 +428,7 @@ impl ShardManager {
             let Some(manifest) = self.read_manifest(year, month)? else {
                 tracing::warn!(shard = %shard_name, "sealed shard has no manifest");
                 issues.push(ShardIntegrityIssue {
-                    shard_name: shard_name.clone(),
+                    shard_name,
                     problem: "sealed shard has no manifest file".into(),
                 });
                 continue;

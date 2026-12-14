@@ -139,8 +139,7 @@ impl BlockingGraph {
     pub fn get_blockers(&self, item_id: &str) -> HashSet<&str> {
         self.blocked_by
             .get(item_id)
-            .map(|blockers| blockers.iter().map(String::as_str).collect())
-            .unwrap_or_default()
+            .map_or_default(|blockers| blockers.iter().map(String::as_str).collect())
     }
 
     /// Return the set of item IDs related to the given item.
@@ -150,8 +149,7 @@ impl BlockingGraph {
     pub fn get_related(&self, item_id: &str) -> HashSet<&str> {
         self.related_to
             .get(item_id)
-            .map(|related| related.iter().map(String::as_str).collect())
-            .unwrap_or_default()
+            .map_or_default(|related| related.iter().map(String::as_str).collect())
     }
 
     /// Return all item IDs that have no active blocking dependencies.
@@ -222,8 +220,7 @@ pub fn get_blockers<S: std::hash::BuildHasher>(
 ) -> HashSet<String> {
     states
         .get(item_id)
-        .map(|state| state.blocked_by_ids().into_iter().cloned().collect())
-        .unwrap_or_default()
+        .map_or_default(|state| state.blocked_by_ids().into_iter().cloned().collect())
 }
 
 /// Return item IDs that have no active blocking dependencies.

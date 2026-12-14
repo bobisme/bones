@@ -1,5 +1,32 @@
 # Changelog
 
+## v0.26.1 — 2026-12-14
+
+A fix release for the projection (`.bones/bones.db`) when several processes
+use one project at once, such as `bn`, the TUI, agents and other programs that
+link `bones-core`. The event log format and the projection schema (v8) are
+unchanged.
+
+### Fixed
+
+- **Writes no longer hide other processes' events.** After a single-event
+  write, the projection cursor jumped to the end of the log. An event that
+  another process had appended but not yet projected was then never projected,
+  so its item was missing until a full rebuild. The writer now catches up from
+  its cursor and projects every event it has not seen (bn-1lsg).
+- **Readers stop before a torn last line.** Catching up while another process
+  is still writing a line could read half a line, mark the projection dirty and
+  force a full rebuild. Readers now leave an unterminated last line for the
+  next pass (bn-1oan).
+- **Fair projection lock.** Writers no longer starve under heavy contention.
+  The lock file is now per database (`bones.db.lock`, was `projection.lock`),
+  so databases in one directory no longer share a lock (bn-1c0n).
+- **Rebuilds work while the database is open (Windows).** A full rebuild now
+  clears the projection in place instead of deleting `bones.db`, which failed
+  on Windows while a TUI or another `bn` held it open (bn-x6aa).
+- **CI passes on all platforms again**: `--all-features` builds, Windows and
+  macOS (bn-qse5).
+
 ## v0.26.0 — 2026-09-27
 
 This release is a correctness pass on the CRDT and projection layers, driven by
