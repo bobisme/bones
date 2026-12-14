@@ -713,6 +713,17 @@ enum Commands {
     )]
     Ui,
 
+    #[command(
+        next_help_heading = "Read",
+        about = "Open the bones-ui desktop app",
+        long_about = "Open bones-ui, the desktop app for bones, on the current project.\n\n\
+                      bones-ui is installed separately with `cargo install bones-ui`. It starts in the\n\
+                      background so the terminal stays free; use --wait to keep it attached.",
+        after_help = "EXAMPLES:\n    # Open the desktop app on this project\n    bn gui\n\n    \
+                      # Pass options through to bones-ui\n    bn gui -- --dark"
+    )]
+    Gui(cmd::gui::GuiArgs),
+
     #[command(hide = true)]
     #[command(
         next_help_heading = "Interoperability",
@@ -1210,6 +1221,7 @@ fn main() -> anyhow::Result<()> {
     let needs_project = !matches!(
         cli.command,
         Commands::Init(_)
+            | Commands::Gui(_)
             | Commands::Tldr
             | Commands::Completions(_)
             | Commands::MergeTool { .. }
@@ -1623,6 +1635,12 @@ fn main() -> anyhow::Result<()> {
         Commands::Tldr => timing::timed("cmd.tldr", || {
             print_tldr();
             Ok(())
+        }),
+        Commands::Gui(ref args) => timing::timed("cmd.gui", || {
+            // Outside a project, bones-ui picks one itself (the most recent,
+            // or a welcome screen), so a project is optional here.
+            let root = find_project_root(&project_root);
+            cmd::gui::run_gui(args, output, root.as_deref())
         }),
         Commands::Ui => timing::timed("cmd.ui", || tui::run_tui(&project_root)),
         Commands::Tui => timing::timed("cmd.ui", || tui::run_tui(&project_root)),

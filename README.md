@@ -131,6 +131,13 @@ cargo install bones-cli
 
 Works on Linux, macOS, and Windows. The semantic search backend is auto-selected per platform (ONNX Runtime on Linux/macOS, model2vec on Windows).
 
+For a desktop app, install [bones-ui](https://github.com/bobisme/bones-ui) and open it from any project with `bn gui`:
+
+```bash
+cargo install bones-ui
+bn gui
+```
+
 ## Shell completions
 
 Generate shell completions with:

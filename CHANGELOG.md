@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **`bn gui` opens the [bones-ui](https://github.com/bobisme/bones-ui)
+  desktop app** on the current project. It starts in the background so the
+  terminal stays free (`--wait` keeps it attached), and options after `--` go
+  to bones-ui. When bones-ui is not installed, it says to run
+  `cargo install bones-ui` (bn-3psd).
+
+### Fixed
+
+- **`cargo install bones-cli` builds again.** bones-search accepted any
+  `ort` 2.0 release candidate from rc.10, so an install without `--locked`
+  picked rc.15, which changed `Session::builder` and failed to compile. `ort`
+  is now pinned to rc.13, the version bones is tested with (bn-3psd).
+
 ## v0.26.2 — 2026-12-14
 
 ### Fixed

@@ -21,6 +21,7 @@ pub mod dup;
 pub mod export;
 pub mod feedback;
 pub mod graph;
+pub mod gui;
 pub mod health;
 pub mod import;
 pub mod init;
