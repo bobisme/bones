@@ -157,11 +157,28 @@ pub fn lock_projection_with_timeout(db_path: &Path, timeout: Duration) -> Result
         )
     })?;
     HELD.with(|held| held.borrow_mut().push(key.clone()));
+    keep_gitignore_current(dir);
     Ok(ProjectionLock {
         _lock: lock,
         key,
         _not_send: PhantomData,
     })
+}
+
+/// Make sure a project's `.bones/.gitignore` covers this lock and the other
+/// derived files. Projects created by an older bones lack entries for files
+/// that newer versions add (`bones.db.lock` and `bones.db.lock.gate` in
+/// 0.26.1), which then show up as untracked in git (bn-8uh6). Runs under the
+/// lock, so two writers never append the same entry twice. Only a real
+/// `.bones` directory (one with `events/`) is touched; a failure is logged,
+/// never fatal to the write.
+fn keep_gitignore_current(dir: &Path) {
+    if !dir.join("events").is_dir() {
+        return;
+    }
+    if let Err(err) = crate::gitignore::ensure_bones_gitignore(dir) {
+        tracing::warn!(dir = %dir.display(), "could not update .bones/.gitignore: {err:#}");
+    }
 }
 
 #[cfg(test)]
@@ -320,5 +337,40 @@ mod tests {
         .join()
         .expect("join")
         .expect("a third database is not locked");
+    }
+
+    #[test]
+    fn taking_the_lock_adds_missing_gitignore_entries() {
+        // A project made before 0.26.1: its .gitignore predates the lock files.
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let bones = tmp.path().join(".bones");
+        std::fs::create_dir_all(bones.join("events")).expect("events dir");
+        let old = "# bones: derived/local-only files\nbones.db\nmy-own-entry\n";
+        std::fs::write(bones.join(".gitignore"), old).expect("write");
+
+        let db = bones.join("bones.db");
+        drop(lock_projection(&db).expect("lock"));
+        let content = std::fs::read_to_string(bones.join(".gitignore")).expect("read");
+        assert!(content.starts_with(old), "existing lines kept:\n{content}");
+        for entry in ["bones.db.lock", "bones.db.lock.gate"] {
+            assert_eq!(
+                content.lines().filter(|l| *l == entry).count(),
+                1,
+                "{entry} added once:\n{content}"
+            );
+        }
+
+        // A second write changes nothing.
+        drop(lock_projection(&db).expect("lock"));
+        let again = std::fs::read_to_string(bones.join(".gitignore")).expect("read");
+        assert_eq!(content, again);
+    }
+
+    #[test]
+    fn lock_outside_a_bones_dir_leaves_no_gitignore() {
+        // Simulator and scratch databases live in plain directories.
+        let tmp = tempfile::tempdir().expect("tempdir");
+        drop(lock_projection(&tmp.path().join("check.db")).expect("lock"));
+        assert!(!tmp.path().join(".gitignore").exists());
     }
 }

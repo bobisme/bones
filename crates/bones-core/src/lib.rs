@@ -11,6 +11,7 @@ pub mod dag;
 pub mod db;
 pub mod error;
 pub mod event;
+pub mod gitignore;
 pub mod graph;
 pub mod lock;
 pub mod model;

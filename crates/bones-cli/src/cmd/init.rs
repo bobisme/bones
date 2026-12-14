@@ -1,10 +1,10 @@
 use crate::cmd::bones_gitattributes::{
     ensure_bones_gitattributes, remove_legacy_root_gitattributes_entry,
 };
-use crate::cmd::bones_gitignore::ensure_bones_gitignore;
 use crate::git;
 use crate::output::{OutputMode, pretty_kv, pretty_section};
 use anyhow::{Context as _, Result};
+use bones_core::gitignore::ensure_bones_gitignore;
 use chrono::Utc;
 use clap::Args;
 use std::path::Path;

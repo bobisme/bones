@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.26.2 — 2026-12-14
+
+### Fixed
+
+- **The 0.26.1 lock files no longer show up in `git status`.** 0.26.1 added
+  `.bones/bones.db.lock` and `.bones/bones.db.lock.gate`, but bones only wrote
+  `.bones/.gitignore` entries during `bn init` and `bn migrate`, so projects
+  made earlier saw both files as untracked. Every write to the projection now
+  adds any missing entries, so existing projects fix themselves the next time
+  `bn`, the TUI or another bones-core program writes there. Your own lines in
+  `.bones/.gitignore` are kept (bn-8uh6).
+
+### Changed
+
+- **`ensure_bones_gitignore` moved from `bones-cli` to `bones-core`**
+  (`bones_core::gitignore`), so programs that link `bones-core` share it.
+
 ## v0.26.1 — 2026-12-14
 
 A fix release for the projection (`.bones/bones.db`) when several processes

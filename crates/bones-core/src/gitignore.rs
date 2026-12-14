@@ -1,3 +1,11 @@
+//! The managed entries of `.bones/.gitignore`: derived and machine-local
+//! files (the projection, its locks, caches) that must never be committed.
+//!
+//! [`ensure_bones_gitignore`] appends whichever entries are missing. `bn init`
+//! calls it, and so does every projection write (see
+//! [`crate::db::projection_lock`]), so projects created by an older bones pick
+//! up entries for files that newer versions add.
+
 use anyhow::{Context, Result};
 use std::io::Write;
 use std::path::Path;
@@ -21,6 +29,13 @@ const MANAGED_ENTRIES: &[&str] = &[
     "events/current.events",
 ];
 
+/// Append any missing managed entries to `<bones_dir>/.gitignore`, creating
+/// the file if needed. Lines already present are left alone, so this is
+/// idempotent and keeps user additions.
+///
+/// # Errors
+///
+/// Returns an error if the file cannot be read or appended to.
 pub fn ensure_bones_gitignore(bones_dir: &Path) -> Result<()> {
     let path = bones_dir.join(".gitignore");
 
