@@ -1,0 +1,6 @@
+# bones event log v1
+# fields: wall_ts_us	agent	itc	parents	type	item_id	data	event_hash
+1797226269855730	bones-dev	itc:AQ		item.create	bn-1j9b	{"description":"Bump crates to 0.26.1 for the projection fixes since v0.26.0 (bn-1lsg, bn-1oan, bn-1c0n, bn-x6aa, bn-qse5), CHANGELOG, tag and push, GitHub release, local install. Needed by bones-ui, which now uses the crates.io releases.","kind":"task","size":"xs","title":"Release v0.26.1"}	blake3:ui6w8gMEQOUq1fY-PKw3GgAyCMJ_hU-6-_xhKKuyrQE
+1797226272393308	bones-dev	itc:AQ		item.move	bn-1j9b	{"state":"doing"}	blake3:4BPOb-aCf6-uHa-JKUAjQUWNj1OeQeL6oR_KeeNAZd8
+1797226272408612	bones-dev	itc:AQ		item.assign	bn-1j9b	{"action":"assign","agent":"bones-dev"}	blake3:6JK3bjlRk7UqSUcwkP59DVvKkTiuXmGTHbNJDHf971c
+1797226431773920	bones-dev	itc:AQ		item.comment	bn-1j9b	{"body":"Release prep merged at 82d9db8e (also fixed Rust 1.100 clippy lints the release gate would fail on); tagging v0.26.1 next."}	blake3:ghyVa2wMnE4HerDsFCoDCmdpTIP4-80m2xIjvK5CEwc

@@ -1,0 +1,4 @@
+shard: 2026-10.events
+event_count: 3
+byte_len: 2276
+file_hash: blake3:c605096a492598290d453ca09778a002f22d79f3973c6ff676fa15f30fe51b7d
